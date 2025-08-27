@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title><%= title || 'AD Panel' %></title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<header>
+  <div class="container header">
+    <h1><a href="/dashboard">AD Panel</a></h1>
+    <nav>
+      <% if (user) { %>
+        <a href="/users">Usuários</a>
+        <a href="/groups">Grupos</a>
+        <a href="/logout">Sair (<%= user.uid %>)</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <% if (success && success.length) { %>
+    <div class="alert success"><%= success %></div>
+  <% } %>
+  <% if (error && error.length) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+  <%- body %>
+</main>
+
+<footer>
+  <div class="container">
+    <small>AD Panel • Node.js + LDAP</small>
+  </div>
+</footer>
+</body>
+</html>

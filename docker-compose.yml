@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  ad-panel:
+    build: .
+    container_name: ad-panel
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - PORT=${PORT:-3000}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - LDAP_URL=${LDAP_URL}
+      - LDAP_BASE_DN=${LDAP_BASE_DN}
+      - LDAP_USERNAME=${LDAP_USERNAME}
+      - LDAP_PASSWORD=${LDAP_PASSWORD}
+      - DEFAULT_USER_OU=${DEFAULT_USER_OU}
+      - PANEL_ALLOWED_GROUP_CN=${PANEL_ALLOWED_GROUP_CN}
+      - PANEL_ADMIN_GROUP_CN=${PANEL_ADMIN_GROUP_CN}
+    volumes:
+      - .:/app
+    restart: unless-stopped

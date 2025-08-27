@@ -1,0 +1,38 @@
+<% layout('partials/layout') -%>
+<section>
+  <h2>Grupos</h2>
+  <form method="get" class="inline">
+    <input type="text" name="q" placeholder="Filtro (ex: *TI*)" value="<%= q %>"/>
+    <button type="submit">Buscar</button>
+  </form>
+
+  <form method="post" action="/groups" class="card">
+    <h3>Criar grupo</h3>
+    <label>CN
+      <input type="text" name="cn" required/>
+    </label>
+    <label>Descrição
+      <input type="text" name="description"/>
+    </label>
+    <button type="submit">Criar Grupo</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CN</th>
+        <th>Descrição</th>
+        <th>Membros</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% groups.forEach(g => { %>
+        <tr>
+          <td><%= g.cn %></td>
+          <td><%= g.description || '' %></td>
+          <td><%= Array.isArray(g.member) ? g.member.length : (g.member ? 1 : 0) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>

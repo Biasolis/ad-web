@@ -1,0 +1,27 @@
+<% layout('partials/layout') -%>
+<section>
+  <h2>Novo Usuário</h2>
+  <form method="post" action="/users" class="card">
+    <div class="grid two">
+      <label>Nome
+        <input type="text" name="givenName" required/>
+      </label>
+      <label>Sobrenome
+        <input type="text" name="sn" required/>
+      </label>
+    </div>
+    <label>Login (sAMAccountName)
+      <input type="text" name="sAMAccountName" required/>
+    </label>
+    <label>UPN (userPrincipalName)
+      <input type="email" name="userPrincipalName" placeholder="usuario@dominio.local" required/>
+    </label>
+    <label>Email
+      <input type="email" name="mail" />
+    </label>
+    <label>Senha inicial
+      <input type="password" name="password" required/>
+    </label>
+    <button type="submit">Criar</button>
+  </form>
+</section>

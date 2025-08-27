@@ -1,0 +1,52 @@
+<% layout('partials/layout') -%>
+<section>
+  <h2>Usuários</h2>
+  <form method="get" class="inline">
+    <input type="text" name="q" placeholder="Filtro (ex: *silva*)" value="<%= q %>"/>
+    <button type="submit">Buscar</button>
+    <a href="/users/new" class="btn">Novo Usuário</a>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CN</th>
+        <th>Login (sAMAccountName)</th>
+        <th>Email</th>
+        <th>UPN</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(u => { %>
+        <tr>
+          <td><%= u.cn %></td>
+          <td><%= u.sAMAccountName %></td>
+          <td><%= u.mail || '' %></td>
+          <td><%= u.userPrincipalName || '' %></td>
+          <td class="actions">
+            <form method="post" action="/users/<%= u.sAMAccountName %>/reset-password">
+              <input type="password" name="newPassword" placeholder="Nova senha" required/>
+              <button type="submit">Resetar Senha</button>
+            </form>
+            <form method="post" action="/users/<%= u.sAMAccountName %>/toggle">
+              <select name="action">
+                <option value="enable">Habilitar</option>
+                <option value="disable">Desabilitar</option>
+              </select>
+              <button type="submit">Aplicar</button>
+            </form>
+            <form method="post" action="/users/<%= u.sAMAccountName %>/add-to-group">
+              <input type="text" name="groupCN" placeholder="CN do Grupo"/>
+              <button type="submit">Adicionar ao Grupo</button>
+            </form>
+            <form method="post" action="/users/<%= u.sAMAccountName %>/remove-from-group">
+              <input type="text" name="groupCN" placeholder="CN do Grupo"/>
+              <button type="submit">Remover do Grupo</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>

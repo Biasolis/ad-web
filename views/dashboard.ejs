@@ -1,0 +1,9 @@
+<% layout('partials/layout') -%>
+<section>
+  <h2>Dashboard</h2>
+  <p>Bem-vindo, <strong><%= user?.cn %></strong>.</p>
+  <div class="grid">
+    <a href="/users" class="card link">Gerenciar Usuários</a>
+    <a href="/groups" class="card link">Gerenciar Grupos</a>
+  </div>
+</section>
